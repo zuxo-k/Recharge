@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <meta name="theme-color" content="#3b82f6">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Recharge Buddy">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Ccircle cx='96' cy='96' r='90' fill='%233b82f6' /%3E%3Ctext x='96' y='140' font-size='120' text-anchor='middle' fill='white' font-family='Arial, sans-serif' font-weight='bold'%3ERB%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%233b82f6' /%3E%3Ctext x='16' y='24' font-size='14' text-anchor='middle' fill='white' font-family='Arial, sans-serif' font-weight='bold'%3ERB%3C/text%3E%3C/svg%3E">
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Recharge%20Buddy%22%2C%22short_name%22%3A%22RechargeBuddy%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%233b82f6%22%2C%22theme_color%22%3A%22%233b82f6%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data:image/svg+xml,%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20192%20192%27%253E%253Ccircle%2520cx%3D%2796%27%2520cy%3D%2796%27%2520r%3D%2790%27%2520fill%3D%27%25233b82f6%27%20%2F%253E%253Ctext%2520x%3D%2796%27%2520y%3D%27140%27%2520font-size%3D%27120%27%2520text-anchor%3D%27middle%27%2520fill%3D%27white%27%2520font-family%3D%27Arial%2C%2520sans-serif%27%2520font-weight%3D%27bold%27%253ERB%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%2C%7B%22src%22%3A%22data:image/svg+xml,%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20512%20512%27%253E%253Ccircle%2520cx%3D%27256%27%2520cy%3D%27256%27%2520r%3D%27240%27%2520fill%3D%27%25233b82f6%27%20%2F%253E%253Ctext%2520x%3D%27256%27%2520y%3D%27380%27%2520font-size%3D%27320%27%2520text-anchor%3D%27middle%27%2520fill%3D%27white%27%2520font-family%3D%27Arial%2C%2520sans-serif%27%2520font-weight%3D%27bold%27%253ERB%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
+
+  <!-- CDN libraries -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+    /* RESET & GLOBAL */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: #f8f9fc;
+      color: #1e1e2f;
+      transition: background-color 0.3s ease, color 0.2s ease;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      margin: 0;
+    }
+
+    /* DARK MODE */
+    body.dark-mode {
+      background-color: #121212;
+      color: #f0f0f5;
+    }
+
+    /* PAGES CONTAINER */
+    .pages {
+      width: 100%;
+      max-width: 430px;
+      background: inherit;
+      border-radius: 32px 32px 0 0;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      overflow: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    .page {
+      width: 100%;
+      min-height: 100vh;
+      padding: 20px 20px 90px;
+      transition: opacity 0.25s ease;
+    }
+
+    /* SPLASH SCREEN */
+    #splash {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(145deg, #3b82f6, #2563eb);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease;
+    }
+    #splash.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .splash-text {
+      color: white;
+      font-size: 3.8rem;
+      font-weight: 700;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+      text-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+    .dot-loader {
+      display: flex;
+      gap: 14px;
+    }
+    .dot-loader span {
+      width: 16px;
+      height: 16px;
+      background: white;
+      border-radius: 30px;
+      animation: bounce 1.2s infinite ease-in-out;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .dot-loader span:nth-child(2) { animation-delay: 0.2s; }
+    .dot-loader span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.6; }
+      40% { transform: scale(1.2); opacity: 1; }
+    }
+
+    /* LOGIN PAGE */
+    .login-container {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 0 16px;
+    }
+    .login-title {
+      font-size: 2.4rem;
+      font-weight: 600;
+      margin-bottom: 30px;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Provider grid */
+    .provider-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 20px 0 20px;
+    }
+    .provider-card {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(0,0,0,0.05);
+      border-radius: 20px;
+      padding: 14px 4px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .provider-card i {
+      font-size: 2rem;
+      color: #3b82f6;
+    }
+    .dark-mode .provider-card {
+      background: rgba(50,50,70,0.5);
+      border-color: #333;
+      color: white;
+    }
+    .provider-card.selected {
+      border-color: #3b82f6;
+      background: rgba(59,130,246,0.15);
+      transform: scale(1.02);
+    }
+
+    .input-group {
+      margin-bottom: 24px;
+    }
+    .input-group label {
+      font-weight: 500;
+      font-size: 0.9rem;
+      opacity: 0.8;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .input-group input {
+      width: 100%;
+      padding: 18px 16px;
+      background: rgba(230, 230, 250, 0.3);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(0,0,0,0.05);
+      border-radius: 24px;
+      font-size: 1.1rem;
+      transition: all 0.2s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    }
+    .dark-mode .input-group input {
+      background: rgba(50, 50, 70, 0.5);
+      border-color: #333;
+      color: white;
+    }
+    .input-group input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 8px 20px rgba(59,130,246,0.15);
+    }
+    .login-btn {
+      background: linear-gradient(145deg, #3b82f6, #2563eb);
+      border: none;
+      border-radius: 30px;
+      padding: 18px;
+      color: white;
+      font-weight: 600;
+      font-size: 1.2rem;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 12px 25px rgba(59,130,246,0.3);
+    }
+    .login-btn:active { transform: scale(0.96); opacity: 0.9; }
+
+    /* HOMEPAGE */
+    #home-page {
+      padding: 0 0 90px 0;
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .dark-mode .top-bar {
+      background: rgba(20,20,30,0.8);
+      border-bottom-color: #2a2a3a;
+    }
+    .menu-btn, .theme-toggle {
+      background: none;
+      border: none;
+      font-size: 2rem;
+      display: flex;
+      cursor: pointer;
+      color: inherit;
+      transition: transform 0.2s;
+    }
+    .menu-btn:active, .theme-toggle:active { transform: scale(0.9); }
+
+    /* side drawer */
+    .drawer-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.3);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .drawer {
+      position: fixed;
+      top: 0; left: -280px;
+      width: 270px;
+      height: 100%;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      box-shadow: 10px 0 30px rgba(0,0,0,0.1);
+      z-index: 1001;
+      transition: left 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    .dark-mode .drawer {
+      background: rgba(30,30,40,0.95);
+    }
+    .drawer.open {
+      left: 0;
+    }
+    .drawer-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .drawer .close-btn {
+      align-self: flex-end;
+      font-size: 2.2rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: inherit;
+      margin-bottom: 30px;
+    }
+    .drawer-menu {
+      list-style: none;
+    }
+    .drawer-menu li {
+      margin: 20px 0;
+      font-size: 1.2rem;
+      font-weight: 500;
+      padding: 12px 16px;
+      border-radius: 20px;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+    }
+    .drawer-menu li i { font-size: 1.6rem; }
+    .drawer-menu li:hover { background: rgba(59,130,246,0.1); }
+    .dark-mode .drawer-menu li:hover { background: #2a2a3a; }
+
+    /* sections */
+    .sections-container {
+      padding: 16px;
+    }
+    .section {
+      display: none;
+      animation: fadeInUp 0.3s;
+    }
+    .section.active-section {
+      display: block;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* bottom floating nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 40px);
+      max-width: 390px;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 40px;
+      padding: 10px 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-around;
+      border: 1px solid rgba(255,255,255,0.5);
+      z-index: 20;
+    }
+    .dark-mode .bottom-nav {
+      background: rgba(30,30,40,0.7);
+      border-color: #3a3a4a;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      color: inherit;
+      opacity: 0.6;
+      transition: all 0.2s;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 30px;
+    }
+    .nav-item.active {
+      opacity: 1;
+      color: #3b82f6;
+      background: rgba(59,130,246,0.1);
+    }
+    .nav-item i { font-size: 1.8rem; }
+    .nav-item span { font-size: 0.7rem; font-weight: 500; }
+
+    /* cards */
+    .premium-card {
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 28px;
+      padding: 20px;
+      margin: 16px 0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+      border: 1px solid rgba(255,255,255,0.8);
+    }
+    .dark-mode .premium-card {
+      background: rgba(40,40,55,0.7);
+      border-color: #2a2a3a;
+    }
+    .description-text {
+      line-height: 1.6;
+      font-size: 0.95rem;
+      opacity: 0.9;
+      margin-top: 12px;
+    }
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .plan-item {
+      background: rgba(255,255,255,0.8);
+      border-radius: 22px;
+      padding: 20px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 1.4rem;
+      color: #3b82f6;
+    }
+    .dark-mode .plan-item { background: #2a2a3a; }
+
+    .red-btn {
+      background: linear-gradient(145deg, #3b82f6, #2563eb);
+      border: none;
+      border-radius: 40px;
+      padding: 16px;
+      font-weight: 600;
+      color: white;
+      width: 100%;
+      margin: 10px 0;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(59,130,246,0.3);
+    }
+    .red-btn:active { transform: scale(0.97); }
+
+    .text-small { font-size: 0.85rem; opacity: 0.7; }
+    .flex-row { display: flex; align-items: center; gap: 12px; }
+    i { font-size: 1.6rem; }
+  </style>
+</head>
+<body>
+  <div class="pages">
+    <!-- SPLASH -->
+    <div id="splash">
+      <div class="splash-text">buddy</div>
+      <div class="dot-loader">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div id="login-page" class="page">
+      <div class="login-container">
+        <div class="login-title">Recharge Buddy</div>
+
+        <!-- Provider selection grid -->
+        <div style="margin-bottom: 20px;">
+          <label style="font-weight: 500; margin-bottom: 10px; display: block;">Select your network</label>
+          <div class="provider-grid" id="providerGrid">
+            <!-- Will be populated by JS -->
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Mobile number</label>
+          <input type="tel" id="mobileInput" placeholder="9876543210" maxlength="10" pattern="\d*" inputmode="numeric">
+        </div>
+        <div class="input-group">
+          <label>Your name (optional)</label>
+          <input type="text" id="nameInput" placeholder="John Doe">
+        </div>
+        <button class="login-btn" id="loginBtn">Continue</button>
+      </div>
+    </div>
+
+    <!-- HOMEPAGE DASHBOARD -->
+    <div id="home-page" class="page" style="display: none;">
+      <!-- top bar -->
+      <div class="top-bar">
+        <button class="menu-btn" id="menuToggle"><i class='bx bx-menu'></i></button>
+        <span style="font-weight: 600; font-size: 1.2rem;">Recharge Buddy</span>
+        <button class="theme-toggle" id="themeToggle"><i class='bx bx-sun' id="themeIcon"></i></button>
+      </div>
+
+      <!-- side drawer -->
+      <div class="drawer-overlay" id="drawerOverlay"></div>
+      <div class="drawer" id="drawer">
+        <button class="close-btn" id="closeDrawer"><i class='bx bx-x'></i></button>
+        <ul class="drawer-menu">
+          <li data-section="home-section"><i class='bx bx-home-alt-2'></i> Home</li>
+          <li data-section="recharge-section"><i class='bx bx-wifi'></i> Recharge</li>
+          <li data-section="balance-section"><i class='bx bx-credit-card'></i> Check Balance</li>
+          <li data-section="plans-section"><i class='bx bx-layer'></i> Plans</li>
+          <li data-section="history-section"><i class='bx bx-history'></i> History</li>
+          <li data-section="profile-section"><i class='bx bx-user-circle'></i> Profile</li>
+          <li data-section="settings-section"><i class='bx bx-cog'></i> Settings</li>
+          <li id="logoutDrawer"><i class='bx bx-log-out'></i> Logout</li>
+        </ul>
+      </div>
+
+      <!-- dynamic sections container -->
+      <div class="sections-container">
+        <!-- HOME SECTION with 200-word description -->
+        <div id="home-section" class="section active-section">
+          <div class="premium-card">
+            <h3>Welcome, <span id="welcomeName">User</span> 👋</h3>
+            <p class="text-small">Your preferred network: <span id="selectedProviderDisplay"></span></p>
+          </div>
+
+          <!-- 200-word description -->
+          <div class="premium-card">
+            <h4 style="margin-bottom: 12px;">About Recharge Buddy</h4>
+            <div class="description-text">
+              <p>Recharge Buddy is your all-in-one companion for seamless mobile recharges and plan management. We support all major Indian telecom operators including Jio, Airtel, Idea (now Vodafone Idea), BSNL, and international providers like T-Mobile for travelers. With Recharge Buddy, you can:</p>
+              <ul style="margin-left: 20px; margin-top: 8px;">
+                <li>Recharge any prepaid or postpaid mobile in seconds</li>
+                <li>Browse the latest plans with exclusive cashback offers</li>
+                <li>Check balance and data usage in real time</li>
+                <li>View recharge history and manage multiple numbers</li>
+                <li>Get reminders before your plan expires</li>
+                <li>Secure payments with multiple options (UPI, cards, wallets)</li>
+              </ul>
+              <p style="margin-top: 12px;">Our app is designed with a premium Apple-like interface, smooth animations, and a dark mode that's easy on the eyes. We prioritize your privacy and never store sensitive data. Whether you're at home or roaming, Recharge Buddy ensures you stay connected. Join thousands of happy users who recharge smarter with Buddy!</p>
+            </div>
+          </div>
+
+          <div class="premium-card">
+            <div class="flex-row"><i class='bx bx-bolt-circle' style="color:#3b82f6;"></i> <span>Quick actions</span></div>
+            <div style="display: flex; gap: 10px; margin-top: 16px;">
+              <button class="nav-item" style="flex:1;" onclick="showSection('recharge-section')"><i class='bx bx-wifi'></i><span>Recharge</span></button>
+              <button class="nav-item" style="flex:1;" onclick="showSection('balance-section')"><i class='bx bx-credit-card'></i><span>Balance</span></button>
+            </div>
+          </div>
+          <div class="premium-card">
+            <h4>Current Plan</h4>
+            <p style="font-size: 2rem; font-weight: 700;">₹719</p>
+            <p class="text-small">Unlimited 5G · 84 days left</p>
+          </div>
+        </div>
+
+        <!-- RECHARGE SECTION -->
+        <div id="recharge-section" class="section">
+          <div class="premium-card">
+            <h3>Mobile Recharge</h3>
+            <input type="tel" id="rechargeMobile" placeholder="Mobile number" class="input-group" style="width:100%; margin:15px 0;" maxlength="10">
+            <input type="number" id="rechargeAmount" placeholder="Amount (₹)" class="input-group" style="width:100%; margin:15px 0;">
+            <select id="operator" class="input-group" style="width:100%; padding:15px; border-radius:30px;">
+              <option>Jio</option>
+              <option>Airtel</option>
+              <option>Vi (Vodafone Idea)</option>
+              <option>BSNL</option>
+              <option>T-Mobile</option>
+            </select>
+            <button class="red-btn" id="doRecharge">Proceed Recharge</button>
+          </div>
+        </div>
+
+        <!-- BALANCE SECTION -->
+        <div id="balance-section" class="section">
+          <div class="premium-card">
+            <h3>Check Balance</h3>
+            <button class="red-btn" id="checkBalanceBtn">Check now</button>
+          </div>
+        </div>
+
+        <!-- PLANS SECTION -->
+        <div id="plans-section" class="section">
+          <div class="plan-grid">
+            <div class="plan-item" data-plan="199">₹199</div>
+            <div class="plan-item" data-plan="299">₹299</div>
+            <div class="plan-item" data-plan="499">₹499</div>
+            <div class="plan-item" data-plan="719">₹719</div>
+          </div>
+        </div>
+
+        <!-- HISTORY SECTION -->
+        <div id="history-section" class="section">
+          <div class="premium-card">
+            <h4>Last recharge</h4>
+            <p>₹719 · 20 Mar 2025 · Airtel</p>
+          </div>
+          <div class="premium-card">
+            <h4>Previous</h4>
+            <p>₹299 · 15 Feb 2025 · Jio</p>
+          </div>
+        </div>
+
+        <!-- PROFILE SECTION -->
+        <div id="profile-section" class="section">
+          <div class="premium-card">
+            <p><i class='bx bx-user'></i> <span id="profileName">Name</span></p>
+            <p><i class='bx bx-phone'></i> <span id="profileMobile">Mobile</span></p>
+            <p><i class='bx bx-buildings'></i> <span id="profileProvider">Provider</span></p>
+          </div>
+        </div>
+
+        <!-- SETTINGS SECTION -->
+        <div id="settings-section" class="section">
+          <div class="premium-card">
+            <div class="flex-row" style="justify-content: space-between;">
+              <span>Dark mode</span>
+              <button class="theme-toggle" id="settingsThemeToggle" style="font-size:1.8rem;"><i class='bx bx-moon' ></i></button>
+            </div>
+            <button class="red-btn" id="settingsLogout">Logout</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- bottom floating navigation -->
+      <div class="bottom-nav">
+        <button class="nav-item active" data-nav="home-section"><i class='bx bx-home-alt-2'></i><span>Home</span></button>
+        <button class="nav-item" data-nav="recharge-section"><i class='bx bx-wifi'></i><span>Recharge</span></button>
+        <button class="nav-item" data-nav="balance-section"><i class='bx bx-credit-card'></i><span>Balance</span></button>
+        <button class="nav-item" data-nav="profile-section"><i class='bx bx-user-circle'></i><span>Profile</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ----- PWA service worker registration (blob) -----
+      if ('serviceWorker' in navigator) {
+        const swCode = `
+          self.addEventListener('install', e => e.waitUntil(caches.open('v1').then(c => c.addAll(['./', 'https://fonts.googleapis.com/css2?family=Inter', 'https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css']))));
+          self.addEventListener('fetch', e => e.respondWith(caches.match(e.request).then(r => r || fetch(e.request))));
+        `;
+        const blob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(blob);
+        navigator.serviceWorker.register(swUrl).then(() => console.log('SW registered')).catch(console.log);
+      }
+
+      // ----- global variables -----
+      let currentUser = { name: '', mobile: '', provider: '' };
+      const splash = document.getElementById('splash');
+      const loginPage = document.getElementById('login-page');
+      const homePage = document.getElementById('home-page');
+      const drawer = document.getElementById('drawer');
+      const overlay = document.getElementById('drawerOverlay');
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const body = document.body;
+
+      // Provider list
+      const providers = [
+        { name: 'Jio', icon: 'bx-signal-5' },
+        { name: 'Airtel', icon: 'bx-signal-5' },
+        { name: 'Vi', icon: 'bx-signal-5' },
+        { name: 'BSNL', icon: 'bx-signal-5' },
+        { name: 'T-Mobile', icon: 'bx-signal-5' },
+        { name: 'Idea', icon: 'bx-signal-5' }
+      ];
+
+      // Render provider grid
+      const providerGrid = document.getElementById('providerGrid');
+      function renderProviders() {
+        providerGrid.innerHTML = '';
+        providers.forEach(p => {
+          const card = document.createElement('div');
+          card.className = 'provider-card';
+          card.dataset.provider = p.name;
+          card.innerHTML = `<i class='bx ${p.icon}'></i><span>${p.name}</span>`;
+          card.addEventListener('click', function() {
+            document.querySelectorAll('.provider-card').forEach(c => c.classList.remove('selected'));
+            this.classList.add('selected');
+            currentUser.provider = this.dataset.provider;
+          });
+          providerGrid.appendChild(card);
+        });
+      }
+      renderProviders();
+
+      // ---- helper functions ----
+      function showSection(sectionId) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active-section'));
+        document.getElementById(sectionId).classList.add('active-section');
+        document.querySelectorAll('.nav-item').forEach(item => {
+          if (item.dataset.nav === sectionId) item.classList.add('active');
+          else item.classList.remove('active');
+        });
+        closeDrawer();
+      }
+
+      function openDrawer() { drawer.classList.add('open'); overlay.classList.add('open'); }
+      function closeDrawer() { drawer.classList.remove('open'); overlay.classList.remove('open'); }
+
+      function updateProfileUI() {
+        if (currentUser.name) {
+          document.getElementById('welcomeName').innerText = currentUser.name;
+          document.getElementById('selectedProviderDisplay').innerText = currentUser.provider || 'Not selected';
+          document.getElementById('profileName').innerHTML = `<i class='bx bx-user'></i> ${currentUser.name}`;
+          document.getElementById('profileMobile').innerHTML = `<i class='bx bx-phone'></i> ${currentUser.mobile}`;
+          document.getElementById('profileProvider').innerHTML = `<i class='bx bx-buildings'></i> ${currentUser.provider || 'N/A'}`;
+        }
+      }
+
+      // ----- splash & initial load -----
+      setTimeout(() => {
+        splash.classList.add('hide');
+        const savedName = localStorage.getItem('userName');
+        const savedMobile = localStorage.getItem('mobileNumber');
+        const savedProvider = localStorage.getItem('provider');
+        const logged = localStorage.getItem('loginStatus') === 'true';
+        if (logged && savedName && savedMobile) {
+          currentUser = { name: savedName, mobile: savedMobile, provider: savedProvider || '' };
+          updateProfileUI();
+          loginPage.style.display = 'none';
+          homePage.style.display = 'block';
+        } else {
+          loginPage.style.display = 'block';
+          homePage.style.display = 'none';
+        }
+      }, 2500);
+
+      // ----- LOGIN submit -----
+      document.getElementById('loginBtn').addEventListener('click', function() {
+        const mobile = document.getElementById('mobileInput').value.trim();
+        const name = document.getElementById('nameInput').value.trim() || 'User';
+        if (!/^\d{10}$/.test(mobile)) {
+          Swal.fire({ icon: 'error', title: 'Invalid number', text: 'Enter 10 digits mobile' });
+          return;
+        }
+        if (!currentUser.provider) {
+          Swal.fire({ icon: 'error', title: 'Provider missing', text: 'Please select your network provider' });
+          return;
+        }
+        currentUser = { name, mobile, provider: currentUser.provider };
+        localStorage.setItem('userName', name);
+        localStorage.setItem('mobileNumber', mobile);
+        localStorage.setItem('provider', currentUser.provider);
+        localStorage.setItem('loginStatus', 'true');
+        updateProfileUI();
+        Swal.fire({ icon: 'success', title: `Welcome ${name}!`, timer: 1500, showConfirm: false });
+        setTimeout(() => {
+          loginPage.style.display = 'none';
+          homePage.style.display = 'block';
+        }, 200);
+      });
+
+      // ----- drawer events -----
+      document.getElementById('menuToggle').addEventListener('click', openDrawer);
+      document.getElementById('closeDrawer').addEventListener('click', closeDrawer);
+      overlay.addEventListener('click', closeDrawer);
+      document.querySelectorAll('.drawer-menu li[data-section]').forEach(item => {
+        item.addEventListener('click', (e) => {
+          const section = e.currentTarget.dataset.section;
+          if (section) showSection(section);
+        });
+      });
+      document.getElementById('logoutDrawer').addEventListener('click', function() {
+        localStorage.clear();
+        currentUser = { name: '', mobile: '', provider: '' };
+        homePage.style.display = 'none';
+        loginPage.style.display = 'block';
+        closeDrawer();
+        Swal.fire({ icon: 'success', title: 'Logged out', timer: 1200 });
+      });
+
+      // ----- bottom navigation -----
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const navTo = btn.dataset.nav;
+          if (navTo) showSection(navTo);
+        });
+      });
+
+      // ----- dark mode -----
+      function setTheme(isDark) {
+        if (isDark) {
+          body.classList.add('dark-mode');
+          themeIcon.className = 'bx bx-moon';
+          localStorage.setItem('theme', 'dark');
+        } else {
+          body.classList.remove('dark-mode');
+          themeIcon.className = 'bx bx-sun';
+          localStorage.setItem('theme', 'light');
+        }
+      }
+      themeToggle.addEventListener('click', () => {
+        setTheme(!body.classList.contains('dark-mode'));
+      });
+      document.getElementById('settingsThemeToggle')?.addEventListener('click', () => {
+        setTheme(!body.classList.contains('dark-mode'));
+      });
+      if (localStorage.getItem('theme') === 'dark') setTheme(true);
+
+      // ----- logout from settings ----
+      document.getElementById('settingsLogout')?.addEventListener('click', () => {
+        localStorage.clear();
+        currentUser = { name: '', mobile: '', provider: '' };
+        homePage.style.display = 'none';
+        loginPage.style.display = 'block';
+        Swal.fire('Logged out');
+      });
+
+      // ----- recharge simulation -----
+      document.getElementById('doRecharge')?.addEventListener('click', function() {
+        Swal.fire({
+          icon: 'success',
+          title: 'Recharge successful!',
+          text: '₹' + (document.getElementById('rechargeAmount').value || '199') + ' recharged',
+          timer: 2000
+        });
+      });
+
+      document.getElementById('checkBalanceBtn')?.addEventListener('click', function() {
+        Swal.fire({ title: 'Current Balance', text: '₹ 1,286.43', icon: 'info' });
+      });
+
+      document.querySelectorAll('.plan-item').forEach(el => {
+        el.addEventListener('click', function() {
+          Swal.fire({ title: 'Plan selected', text: '₹' + this.dataset.plan + ' · 28 days', icon: 'success' });
+        });
+      });
+
+      if (homePage.style.display === 'block') updateProfileUI();
+
+      window.showSection = showSection;
+    })();
+  </script>
+</body>
+</html>
